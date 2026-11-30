@@ -1,2 +1,42 @@
-# 4-square-smash
-A web 4 square game
+<p align="center"><img src="fs-round.png" alt="Four Square Smash" width="140"></p>
+<h1 align="center">🏐 Four Square Smash</h1>
+<p align="center">First-person four square by <b>Ninebolt Studios</b>. Smack the ball into your friends' squares and climb to 👑 King. Free in your browser on iPhone, iPad, Android and PC.</p>
+
+<p align="center"><b><a href="https://ninebolt-studios.github.io/4-square-smash/">▶ PLAY NOW</a></b></p>
+
+- 📲 **App (iPhone/iPad):** https://ninebolt-studios.github.io/4-square-smash/FourSquareSmash.mobileconfig
+- 🌐 **Ninebolt Studios:** https://ninebolt-studios.github.io/Ninebolt-Studios-Website/
+
+## How to play
+| | |
+|---|---|
+| 🟦 **Four squares** | 👑 King, Queen, Jack and Joker. The King serves. Climb to King and stay there |
+| 🏐 **One bounce, then hit** | When the ball bounces in **your** square, hit it into someone else's square before it bounces again |
+| 🎯 **Aim with your eyes** | The ball goes where you look. A ring on the ground shows where it will land (green = good, red = out) |
+| 💥 **Smash** | Faster and flatter, hard to return, but easier to hit out |
+| ❌ **Out** | Two bounces in your square, hitting it out, or hitting your own square. You drop to Joker (or the back of the line) and everyone below moves up |
+| ⭐ **Points** | Survive a rally: +1 (+2 as King). First to 15 wins |
+
+**Controls:** mouse to look (click the game first), WASD to move, click to hit, right-click / E to smash · Touch: drag on the right to look, joystick on the left, HIT + 💥 SMASH buttons (turn on *Auto swing* in Settings if hitting feels tricky) · Controller: both sticks, Ⓐ hit, Ⓑ smash
+
+## Features
+- 👥 Online rooms: 4 on the court + up to 4 waiting in line (8 players), bots fill empty squares
+- 🤖 Bots with 3 difficulties (Easy, Normal, Hard)
+- 🏫 3 playgrounds: Schoolyard, Sunset Park, Rooftop Court
+- 🎓 90-second tutorial with the Coach (◎ 250 the first time)
+- 🎨 Colours + 6 balls to unlock (beach ball, gold, neon glow…)
+- 🎁 Daily rewards + 🏆 11 achievements
+- ☁️ Accounts: same login as every Ninebolt game, progress is never lost
+- ⚙️ Settings (look speed, invert, auto swing, touch buttons, graphics), 🎁 gift codes, 📲 installs as an app, ✨ updates itself
+
+## 🗂️ How the code is organised
+- `index.html`: the page layout (menus, HUD, buttons)
+- `js/game.js`: the whole game in JavaScript (three.js 3D engine)
+- `css/style.css`: all the styling
+- `sw.js`: offline support
+- `tools/release.py`: Python release helper (checks the code, bumps version stamps, triggers the auto-updater)
+
+## Updates
+| Version | What's new |
+|---|---|
+| **v1** | First release: first-person four square with bots or friends online, 3 playgrounds, tutorial, balls, daily rewards, achievements, accounts, app |
