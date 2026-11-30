@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Four Square Smash</title>
+<meta name="description" content="Four Square Smash: first-person four square by Ninebolt Studios. Smack the ball into your friends' squares and climb to King. Free in your browser.">
+<meta name="theme-color" content="#16223a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Four Square">
+<link rel="icon" href="fs-192.png">
+<link rel="apple-touch-icon" href="fs-touch.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* auto-update: when a new version is published, reload into it (never in the middle of a match / room) */(function(){var B='20261130150326',want='';function go(){if(!want||(window.__nbBusy&&window.__nbBusy()))return;if(sessionStorage.getItem('fs-rl')===want)return;sessionStorage.setItem('fs-rl',want);sessionStorage.setItem('fs-upd','1');location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__nbUpd=go;})();</script>
+<link rel="stylesheet" href="css/style.css?v=20261130150326">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="studioSplash" aria-label="Ninebolt Studios"><img src="ninebolt-dark.png" alt="Ninebolt Studios"><span>presents</span></div>
+<script>(function(){var el=document.getElementById('studioSplash');var seen=false;try{seen=sessionStorage.getItem('fs-splash')==='1';sessionStorage.setItem('fs-splash','1');}catch(e){}
+if(seen){el.remove();return;}var done=function(){if(!el.parentNode)return;el.classList.add('out');setTimeout(function(){el.remove();},600);};
+el.addEventListener('pointerdown',done);var img=el.querySelector('img'),shown=false,t0=0,booted=false,show=function(){if(shown)return;shown=true;t0=Date.now();el.classList.add('ready');if(booted)window.__splashReady();};
+window.__splashReady=function(){booted=true;if(!shown)return;setTimeout(done,Math.max(400,2200-(Date.now()-t0)));};
+if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);img.addEventListener('error',done);}setTimeout(function(){if(!shown)done();},3000);setTimeout(done,7000);})();</script>
+
+<div id="menu">
+  <div class="left">
+    <h1 class="logo display">FOUR SQUARE<span>SMASH</span></h1>
+    <div class="by"><img src="ninebolt-icon-round.png" alt="">A Ninebolt Studios game · <span class="coins" id="mCoins">◎ 0</span></div>
+    <button class="acpill" id="acPill" type="button">☁️ <span id="acPillTxt">Sign in to save your progress</span></button>
+    <div class="stat3"><div><b id="stWins">0</b><small>Wins</small></div><div><b id="stKing">0</b><small>Rallies as King</small></div><div><b id="stGames">0</b><small>Matches</small></div></div>
+  </div>
+  <div class="right">
+    <button class="go" id="playBtn" type="button">▶ QUICK PLAY</button>
+    <div class="card" id="howCard"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><div><b>New here?</b><div class="best">90-second tutorial · earn ◎ 250 · or <a href="#" id="howGo" style="color:var(--sun)">read the rules</a></div></div><button class="go" id="tutGo" type="button" style="width:auto;padding:12px 16px;font-size:14px;flex:none">▶ Tutorial</button></div></div>
+    <div class="card"><h3>Bots</h3><div class="row" id="diffList"></div></div>
+    <div class="card"><h3>Playground</h3><div class="row" id="parkList"></div></div>
+    <div class="card"><h3>🌐 Play with friends</h3>
+      <input class="inp" id="nameIn" maxlength="14" placeholder="Your name" autocomplete="nickname" style="margin-bottom:8px">
+      <div class="two"><button class="go sea" id="hostBtn" type="button" style="font-size:15px;padding:13px">Host a room</button><div style="display:flex;gap:6px"><input class="inp" id="codeJoin" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em;text-align:center;padding:12px 6px"><button class="go alt" id="joinBtn" type="button" style="width:auto;padding:12px 14px">Join</button></div></div>
+      <div class="best" id="netMsg" style="margin-top:8px">4 on the court + up to 4 waiting in line. Share the 4-letter code with your friends.</div></div>
+    <div class="card"><h3>Locker</h3><div class="best" style="margin-bottom:8px">Your colour</div><div class="cols" id="colList"></div><div class="best" style="margin:12px 0 8px">Ball</div><div class="hats" id="ballList"></div></div>
+    <div class="card" id="acctCard"><h3>☁️ Account</h3>
+      <div id="acOut"><div class="best" style="margin:0 0 10px">Save your coins, balls and stats so you never lose them. Got an <b>Ashfall</b>, <b>Boltrush</b> or <b>Knockout Isles</b> account? It's the same one.</div>
+        <input class="inp" id="acEmail" type="email" autocomplete="email" placeholder="Email" style="margin-bottom:8px"><input class="inp" id="acPass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" style="margin-bottom:8px">
+        <div class="two"><button class="go" id="acIn" type="button" style="font-size:14px;padding:12px">Sign in</button><button class="go alt" id="acUp" type="button" style="font-size:14px;padding:12px">Create account</button></div>
+        <button class="go alt" id="acForgot" type="button" style="margin-top:8px;font-size:13px;padding:9px">Forgot password?</button></div>
+      <div id="acInBox" class="hide"><div class="best" id="acWho" style="margin:0 0 10px"></div><div class="two"><button class="go alt" id="acSync" type="button">↻ Sync now</button><button class="go alt" id="acOutBtn" type="button">Sign out</button></div></div>
+      <div class="best" id="acMsg" style="margin:8px 0 0"></div></div>
+    <div class="row" style="justify-content:space-between"><button class="go alt" id="setBtn" type="button" style="width:auto">⚙️ Settings</button><button class="go alt hide" id="appBtn" type="button" style="width:auto">📲 Get the app</button><a class="go alt" style="width:auto;text-decoration:none;text-align:center" href="https://ninebolt-studios.github.io/Ninebolt-Studios-Website/">Ninebolt Studios ↗</a></div>
+  </div>
+</div>
+
+<div id="hud" class="hide">
+  <div id="cross"></div>
+  <div class="hbox" id="hMe"><div class="sqbadge" id="meSq">JOKER</div><div><b id="mePts">0</b><small>POINTS · FIRST TO <span id="goalPts">15</span></small></div></div>
+  <div class="hbox" id="board"></div>
+  <div id="tags"></div>
+  <div id="msg" class="display"></div>
+  <div id="toast"></div>
+  <div id="hint"></div>
+  <div id="tutBox" class="hide"><b id="tutStep">TUTORIAL</b><span id="tutTxt"></span><i><u id="tutBar"></u></i></div>
+  <button id="pauseBtn" type="button" aria-label="Pause">❚❚</button>
+  <div id="lockHint" class="hide">Click to look around · WASD move · Click hit · Right-click / E smash</div>
+</div>
+
+<div id="touch" class="hide">
+  <div id="joyZone"><div id="joy"><div id="knob"></div></div></div>
+  <div id="lookZone"></div>
+  <div class="tb" id="tSmash"><span><i>💥</i>SMASH</span></div>
+  <div class="tb" id="tHit"><span><i>✋</i>HIT</span></div>
+</div>
+
+<div class="ov hide" id="lobbyOv"><div class="card" style="width:min(560px,100%)"><h3 id="lobTitle">Room</h3>
+  <div class="best" style="text-align:center">Room code</div><div class="code" id="lobCode">----</div>
+  <div class="best" style="text-align:center" id="lobInfo">Share this code. Friends tap Join and type it in.</div>
+  <div class="plist" id="lobList"></div>
+  <div id="lobHost"><div class="setrow"><b>Bots</b><div class="row" id="lobDiff"></div></div><div class="setrow"><b>Playground</b><div class="row" id="lobPark"></div></div>
+    <button class="go" id="lobStart" type="button" style="margin-top:12px">▶ START MATCH</button></div>
+  <div class="best hide" id="lobWait" style="text-align:center;margin:10px 0">Waiting for the host to start…</div>
+  <button class="go alt" id="lobLeave" type="button" style="margin-top:8px">Leave room</button></div></div>
+
+<div class="ov hide" id="resOv"><div class="card"><h3 id="resTitle">Results</h3><div class="res" id="resList"></div><div class="best" id="resInfo"></div><div class="btns two" style="margin-top:12px"><button class="go" id="againBtn" type="button">↻ AGAIN</button><button class="go alt" id="menuBtn" type="button">Menu</button></div></div></div>
+<div class="ov hide" id="pauseOv"><div class="card"><h3>Paused</h3><div class="btns"><button class="go" id="resumeBtn" type="button">▶ RESUME</button><button class="go alt" id="pSetBtn" type="button">⚙️ Settings</button><button class="go alt" id="pHowBtn" type="button">❔ Rules</button><button class="go alt" id="quitBtn" type="button">Quit to menu</button></div></div></div>
+<div class="ov hide" id="howOv"><div class="card"><h3>How to play</h3>
+  <div class="how">
+    <div><i>🟦</i><div><b>Four squares</b><span class="best">👑 King, Queen, Jack and Joker. The King serves. Climb to King and stay there!</span></div></div>
+    <div><i>🏐</i><div><b>One bounce, then hit it</b><span class="best">When the ball bounces in <b>your</b> square, hit it into someone else's square before it bounces again.</span></div></div>
+    <div><i>🎯</i><div><b>Aim with your eyes</b><span class="best">The ball goes where you look. A ring on the ground shows where it will land: green is good, red is out.</span></div></div>
+    <div><i>💥</i><div><b>Smash</b><span class="best">Faster and flatter, hard to return, but easier to hit out.</span></div></div>
+    <div><i>❌</i><div><b>You're out if…</b><span class="best">the ball bounces twice in your square, you hit it out of the court, or into your own square. You drop to Joker and everyone below you moves up.</span></div></div>
+    <div><i>⭐</i><div><b>Points</b><span class="best">Survive a rally: +1 point (+2 as King). First to 15 wins.</span></div></div>
+  </div><div class="best" id="howCtl" style="margin-bottom:12px">Look: mouse / drag · Move: WASD / joystick · Hit: click / HIT · Smash: right-click, E / SMASH · Controller: sticks, Ⓐ hit, Ⓑ smash</div>
+  <button class="go" id="howClose" type="button">Let's play!</button></div></div>
+<div class="ov hide" id="setOv" style="z-index:40"><div class="card"><h3>⚙️ Settings</h3><div id="setRows"></div>
+  <h3 style="margin-top:16px">🎁 Codes</h3><div class="two"><input class="inp" id="codeIn" placeholder="Enter a code" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="go" id="codeGo" type="button" style="font-size:15px">Redeem</button></div><div class="best" id="codeMsg" style="margin:6px 0 0"></div>
+  <div id="admBox" class="hide" style="margin-top:14px;padding:12px;border:1px solid rgba(255,90,95,.5);border-radius:12px;background:rgba(255,90,95,.08)"><h3 style="color:var(--coral)">🛠️ Admin (this device)</h3>
+    <div class="two"><button class="go alt" id="admCoins" type="button">+ ◎ 10,000</button><button class="go alt" id="admBalls" type="button">Unlock all balls</button><button class="go alt" id="admKing" type="button">Start as King: OFF</button><button class="go alt" id="admReset" type="button">Reset my progress</button></div>
+    <div class="best" style="margin:10px 0 6px">Make a gift code (works once per device):</div><div class="row" id="admGiftRow"></div><input class="inp" id="admGiftOut" readonly placeholder="Gift code appears here" style="margin-top:8px">
+    <button class="go alt" id="admLeave" type="button" style="margin-top:8px">Leave admin</button></div>
+  <button class="go" id="setClose" type="button" style="margin-top:14px">Done</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/game.js?v=20261130150326"></script>
+<script>/* offline + installable app */ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); } catch (e) {}</script>
+</body>
+</html>
