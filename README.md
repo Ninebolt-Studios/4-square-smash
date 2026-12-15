@@ -39,4 +39,5 @@
 ## Updates
 | Version | What's new |
 |---|---|
+| **v2** | **☕ Support button:** a new link in the menu opens the Donate tab on the Ninebolt website. Donating is optional and never unlocks anything: the game stays 100% free |
 | **v1** | First release: first-person four square with bots or friends online, 3 playgrounds, tutorial, balls, daily rewards, achievements, accounts, app |
