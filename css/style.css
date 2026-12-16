@@ -123,3 +123,5 @@ body.touch #cross { width: 10px; height: 10px; }
 #menu .logo { font-size: clamp(36px, 6vw, 74px); }
 .ball { font-size: 13px; }
 .ball i { display: block; width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50%; box-shadow: inset -6px -6px 0 rgba(0,0,0,.18); }
+
+.hat.playitem { border-style: dashed; } .hat.playitem small { color: var(--sea); }

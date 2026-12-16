@@ -12,8 +12,8 @@
 <link rel="icon" href="fs-192.png">
 <link rel="apple-touch-icon" href="fs-touch.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>/* auto-update: when a new version is published, reload into it (never in the middle of a match / room) */(function(){var B='20261215194056',want='';function go(){if(!want||(window.__nbBusy&&window.__nbBusy()))return;if(sessionStorage.getItem('fs-rl')===want)return;sessionStorage.setItem('fs-rl',want);sessionStorage.setItem('fs-upd','1');location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__nbUpd=go;})();</script>
-<link rel="stylesheet" href="css/style.css?v=20261215194056">
+<script>/* auto-update: when a new version is published, reload into it (never in the middle of a match / room) */(function(){var B='20261216172738',want='';function go(){if(!want||(window.__nbBusy&&window.__nbBusy()))return;if(sessionStorage.getItem('fs-rl')===want)return;sessionStorage.setItem('fs-rl',want);sessionStorage.setItem('fs-upd','1');location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__nbUpd=go;})();</script>
+<link rel="stylesheet" href="css/style.css?v=20261216172738">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -41,7 +41,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
       <input class="inp" id="nameIn" maxlength="14" placeholder="Your name" autocomplete="nickname" style="margin-bottom:8px">
       <div class="two"><button class="go sea" id="hostBtn" type="button" style="font-size:15px;padding:13px">Host a room</button><div style="display:flex;gap:6px"><input class="inp" id="codeJoin" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em;text-align:center;padding:12px 6px"><button class="go alt" id="joinBtn" type="button" style="width:auto;padding:12px 14px">Join</button></div></div>
       <div class="best" id="netMsg" style="margin-top:8px">4 on the court + up to 4 waiting in line. Share the 4-letter code with your friends.</div></div>
-    <div class="card"><h3>Locker</h3><div class="best" style="margin-bottom:8px">Your colour</div><div class="cols" id="colList"></div><div class="best" style="margin:12px 0 8px">Ball</div><div class="hats" id="ballList"></div></div>
+    <div class="card"><h3>Locker</h3><div class="best" id="playTime" style="margin:-4px 0 10px"></div><div class="best" style="margin-bottom:8px">Your colour</div><div class="cols" id="colList"></div><div class="best" style="margin:12px 0 8px">Ball</div><div class="hats" id="ballList"></div></div>
     <div class="card" id="acctCard"><h3>☁️ Account</h3>
       <div id="acOut"><div class="best" style="margin:0 0 10px">Save your coins, balls and stats so you never lose them. Got an <b>Ashfall</b>, <b>Boltrush</b> or <b>Knockout Isles</b> account? It's the same one.</div>
         <input class="inp" id="acEmail" type="email" autocomplete="email" placeholder="Email" style="margin-bottom:8px"><input class="inp" id="acPass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" style="margin-bottom:8px">
@@ -55,7 +55,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
 
 <div id="hud" class="hide">
   <div id="cross"></div>
-  <div class="hbox" id="hMe"><div class="sqbadge" id="meSq">JOKER</div><div><b id="mePts">0</b><small>POINTS · FIRST TO <span id="goalPts">15</span></small></div></div>
+  <div class="hbox" id="hMe"><div class="sqbadge" id="meSq">JOKER</div><div><b id="mePts">0</b><small>POINTS · FIRST TO <span id="goalPts">35</span></small></div></div>
   <div class="hbox" id="board"></div>
   <div id="tags"></div>
   <div id="msg" class="display"></div>
@@ -91,7 +91,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
     <div><i>🎯</i><div><b>Aim with your eyes</b><span class="best">The ball goes where you look. A ring on the ground shows where it will land: green is good, red is out.</span></div></div>
     <div><i>💥</i><div><b>Smash</b><span class="best">Faster and flatter, hard to return, but easier to hit out.</span></div></div>
     <div><i>❌</i><div><b>You're out if…</b><span class="best">the ball bounces twice in your square, you hit it out of the court, or into your own square. You drop to Joker and everyone below you moves up.</span></div></div>
-    <div><i>⭐</i><div><b>Points</b><span class="best">Survive a rally: +1 point (+2 as King). First to 15 wins.</span></div></div>
+    <div><i>⭐</i><div><b>Points</b><span class="best">Survive a rally: +1 point (+2 as King). First to 35 wins.</span></div></div>
   </div><div class="best" id="howCtl" style="margin-bottom:12px">Look: mouse / drag · Move: WASD / joystick · Hit: click / HIT · Smash: right-click, E / SMASH · Controller: sticks, Ⓐ hit, Ⓑ smash</div>
   <button class="go" id="howClose" type="button">Let's play!</button></div></div>
 <div class="ov hide" id="setOv" style="z-index:40"><div class="card"><h3>⚙️ Settings</h3><div id="setRows"></div>
@@ -103,7 +103,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
   <button class="go" id="setClose" type="button" style="margin-top:14px">Done</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/game.js?v=20261215194056"></script>
+<script src="js/game.js?v=20261216172738"></script>
 <script>/* offline + installable app */ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); } catch (e) {}</script>
 </body>
 </html>

@@ -17,10 +17,16 @@ SAVE.set = Object.assign({ vol: 1, sens: 1, assist: isTouch, tsize: 1, gfx: 'hig
 const save = () => { try { localStorage.setItem('foursquare', JSON.stringify(SAVE)); } catch (e) {} try { cloudSoon(); } catch (e) {} };
 
 /* ---------- content ---------- */
-const COLORS = [0xff5a5f, 0xffc93c, 0x2ad4c8, 0x6fb7ff, 0xb67bff, 0x7ee36b, 0xff8fd0, 0xff9a3c, 0xf4f1e8, 0x4a5070];
+const COLORS = [0xff5a5f, 0xffc93c, 0x2ad4c8, 0x6fb7ff, 0xb67bff, 0x7ee36b, 0xff8fd0, 0xff9a3c, 0xf4f1e8, 0x4a5070, 0x00b894, 0xd63031, 0x6c5ce7, 0xfdcb6e, 0x8e5a3c, 0x1e272e];
 const BALLS = {
   classic: { n: 'Classic red', c: 0xd8343c, p: 0 }, sky: { n: 'Sky blue', c: 0x3a8ff0, p: 200 }, lime: { n: 'Lime', c: 0x8fe33a, p: 300 },
   beach: { n: 'Beach ball', c: 0xffffff, stripes: [0xff5a5f, 0xffc93c, 0x2ad4c8], p: 600 }, gold: { n: 'Gold', c: 0xffc93c, metal: true, p: 1500 }, glow: { n: 'Neon glow', c: 0x46e0ff, glow: true, p: 2000 },
+  hoops: { n: 'Hoops', c: 0xff7a1a, p: 400 }, gum: { n: 'Bubblegum', c: 0xff8fd0, p: 450 }, melon: { n: 'Watermelon', c: 0x2e9e4a, stripes: [0x9be36b], p: 700 },
+  rainbow: { n: 'Rainbow', c: 0xff5a5f, stripes: [0xff9a3c, 0xffc93c, 0x7ee36b, 0x2ad4c8, 0x6c5ce7], p: 1200 }, midnight: { n: 'Midnight', c: 0x1e2a4a, metal: true, p: 1800 },
+  lava: { n: 'Lava', c: 0xff4a1a, glow: true, p: 2600 }, ice: { n: 'Ice', c: 0xbfeaff, glow: true, p: 2600 },
+  // playtime rewards: free once you've played this long (seconds)
+  comet: { n: 'Comet', c: 0xf4f9ff, glow: true, play: 1800 }, galaxy: { n: 'Galaxy', c: 0x3a1a7a, stripes: [0x6c5ce7, 0x14102a], play: 7200 },
+  diamond: { n: 'Diamond', c: 0x9ff0ff, glow: true, metal: true, play: 18000 }, sun: { n: 'Sun', c: 0xffd23f, glow: true, play: 43200 },
 };
 const DIFFS = { easy: { n: 'Easy', d: 'Chill bots', err: 0.3, speed: 3.4, react: 0.32, smash: 0.05 }, normal: { n: 'Normal', d: 'Fair fight', err: 0.17, speed: 4.1, react: 0.2, smash: 0.18 }, hard: { n: 'Hard', d: 'Playground legends', err: 0.08, speed: 4.7, react: 0.1, smash: 0.35 } };
 const PARKS = {
@@ -180,7 +186,7 @@ fpL.position.set(-0.24, -0.26, -0.42); fpR.position.set(0.24, -0.26, -0.42); fpH
 /* ---------- match state ---------- */
 // GM lives on the host (and offline). Online clients mirror it from snapshots.
 let GM = null, state = 'menu';
-const GOAL = 15, G_ACC = 13.5, REACH = 1.35, ADM = { king: false };
+const GOAL = 35, G_ACC = 13.5, REACH = 1.35, ADM = { king: false };
 function newPlayer(id, o) {
   return { id, name: o.name, color: o.color, bot: !!o.bot, pid: o.pid || null, coach: !!o.coach, r: -1, x: 0, z: 0, yaw: 0, pitch: -0.12, vx: 0, vz: 0, pts: 0, swingT: 0, swingK: 0, tp: 0,
     inp: { mx: 0, mz: 0, hit: 0, smash: 0 }, prevHit: 0, prevSmash: 0, aim: null, kingRun: 0, ai: { t: 0, wantT: -1, tx: 0, tz: 0, react: 0 }, vis: null, tag: null };
@@ -420,7 +426,7 @@ function hud(dt) {
 /* ---------- results ---------- */
 function showResults(res) {
   if (!GM || state !== 'play' || GM.mode === 'tut') return; const me = res.find(r => r.id === GM.me), n = res.length, place = me ? me.place : n, win = place === 1;
-  const earn = 20 + (win ? 150 : place === 2 ? 80 : place === 3 ? 50 : 25) + (me ? me.pts * 2 : 0);
+  const earn = 10 + (win ? 60 : place === 2 ? 35 : place === 3 ? 20 : 10) + (me ? Math.floor(me.pts / 2) : 0); // tuned down: coins were too easy
   SAVE.coins += earn; SAVE.games++; if (win) SAVE.wins++; SAVE.stats.matches++; if (NET.role !== 'off') SAVE.stats.online++; save(); META.check();
   $('resTitle').textContent = win ? '👑 You won!' : 'You placed #' + place + ' of ' + n;
   const list = $('resList'); list.textContent = '';
@@ -661,6 +667,7 @@ function chips(box, opts, cur, on) { box.textContent = ''; for (const [v, n] of 
 
 /* ---------- menu ---------- */
 function renderMenu() {
+  try { checkPlaytime(); } catch (e) {}
   if (window.__META) window.__META.renderDaily();
   $('mCoins').textContent = '◎ ' + SAVE.coins.toLocaleString(); $('stWins').textContent = SAVE.wins; $('stKing').textContent = SAVE.stats ? SAVE.stats.king || 0 : 0; $('stGames').textContent = SAVE.games;
   $('howCard').classList.toggle('hide', !!SAVE.tutDone);
@@ -669,8 +676,9 @@ function renderMenu() {
   big($('parkList'), Object.entries(PARKS).map(([k, m]) => [k, m.n, m.d]), SAVE.park, k => { SAVE.park = k; save(); renderMenu(); menuScene(); });
   const cl = $('colList'); cl.textContent = ''; COLORS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (SAVE.color === i ? ' on' : ''); b.style.background = hex(c); b.setAttribute('aria-label', 'Colour ' + (i + 1)); b.onclick = () => { SAVE.color = i; save(); renderMenu(); }; cl.appendChild(b); });
   const bl = $('ballList'); bl.textContent = ''; for (const [k, bdef] of Object.entries(BALLS)) { const own = SAVE.balls.includes(k), b = document.createElement('button'); b.type = 'button'; b.className = 'hat ball' + (SAVE.ball === k ? ' on' : ''); b.innerHTML = '<i></i><span></span><small></small>';
-    b.children[0].style.background = bdef.stripes ? 'conic-gradient(' + [bdef.c, ...bdef.stripes, bdef.c, ...bdef.stripes].map(hex).join(',') + ')' : hex(bdef.c); if (bdef.glow) b.children[0].style.boxShadow = '0 0 14px ' + hex(bdef.c); b.children[1].textContent = bdef.n; b.children[2].textContent = own ? (SAVE.ball === k ? 'Using' : 'Owned') : '◎ ' + bdef.p.toLocaleString();
-    b.onclick = () => { if (!own) { if (SAVE.coins < bdef.p) { b.children[2].textContent = 'Need ◎ ' + (bdef.p - SAVE.coins).toLocaleString(); return; } SAVE.coins -= bdef.p; SAVE.balls.push(k); tone(880, 0.15, 'triangle', 0.1); setTimeout(() => META.check(), 50); } SAVE.ball = k; setBallSkin(k); save(); renderMenu(); }; bl.appendChild(b); }
+    b.children[0].style.background = bdef.stripes ? 'conic-gradient(' + [bdef.c, ...bdef.stripes, bdef.c, ...bdef.stripes].map(hex).join(',') + ')' : hex(bdef.c); if (bdef.glow) b.children[0].style.boxShadow = '0 0 14px ' + hex(bdef.c); b.children[1].textContent = bdef.n; b.children[2].textContent = own ? (SAVE.ball === k ? 'Using' : 'Owned') : bdef.play ? '⏱ ' + fmtT(bdef.play - (SAVE.playT || 0)) + ' left' : '◎ ' + bdef.p.toLocaleString(); if (bdef.play) b.classList.add('playitem');
+    b.onclick = () => { if (!own && bdef.play) { b.children[2].textContent = '⏱ Play ' + fmtT(bdef.play) + ' to unlock'; return; } if (!own) { if (SAVE.coins < bdef.p) { b.children[2].textContent = 'Need ◎ ' + (bdef.p - SAVE.coins).toLocaleString(); return; } SAVE.coins -= bdef.p; SAVE.balls.push(k); tone(880, 0.15, 'triangle', 0.1); setTimeout(() => META.check(), 50); } SAVE.ball = k; setBallSkin(k); save(); renderMenu(); }; bl.appendChild(b); }
+  $('playTime').textContent = '⏱ Time played: ' + fmtT(SAVE.playT || 0) + ' · dashed balls unlock free the longer you play';
   if (document.activeElement !== $('nameIn')) $('nameIn').value = SAVE.name || '';
 }
 $('nameIn').addEventListener('input', () => { SAVE.name = $('nameIn').value.replace(/[<>]/g, '').slice(0, 14); save(); });
@@ -688,6 +696,11 @@ $('againBtn').onclick = () => { if (GM && GM.tutAgain) { startMatch({ park: SAVE
 $('menuBtn').onclick = quitToMenu; $('quitBtn').onclick = quitToMenu; $('resumeBtn').onclick = togglePause; $('pauseBtn').onclick = togglePause;
 $('howGo').onclick = e => { e.preventDefault(); $('howOv').classList.remove('hide'); }; $('howClose').onclick = () => $('howOv').classList.add('hide'); $('pHowBtn').onclick = () => $('howOv').classList.remove('hide');
 $('acPill').onclick = () => { const c = $('acctCard'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.style.boxShadow = '0 0 0 2px var(--sea)'; setTimeout(() => c.style.boxShadow = '', 1400); if (!CLOUD.user) setTimeout(() => $('acEmail').focus({ preventScroll: true }), 500); };
+
+/* ---------- playtime rewards: time spent in matches, saved to your account ---------- */
+function fmtT(sec) { sec = Math.max(0, sec | 0); const h = sec / 3600 | 0, m = (sec % 3600) / 60 | 0; return h ? h + 'h' + (m ? ' ' + m + 'm' : '') : Math.max(1, m) + 'm'; }
+function checkPlaytime() { let got = null; for (const [k, d] of Object.entries(BALLS)) if (d.play && (SAVE.playT || 0) >= d.play && !SAVE.balls.includes(k)) { SAVE.balls.push(k); got = d; } if (got) { save(); try { toast('⏱ Playtime reward unlocked: ' + got.n + ' ball!'); } catch (e) {} } }
+setInterval(() => { if (state === 'play' && GM && !document.hidden) { SAVE.playT = (SAVE.playT || 0) + 5; checkPlaytime(); if (((SAVE.playT / 5) | 0) % 6 === 0) save(); } }, 5000);
 
 /* ---------- settings ---------- */
 const SETS = [['Sound', 'vol', [['Off', 0], ['Low', 0.4], ['Med', 0.7], ['Max', 1]]], ['Look speed', 'sens', [['Slow', 0.65], ['Normal', 1], ['Fast', 1.45]]], ['Invert look', 'invert', [['Off', false], ['On', true]]],
@@ -735,8 +748,8 @@ function cloudInit() {
   return CLOUD.ready;
 }
 function acUI() { const u = CLOUD.user; $('acPillTxt').textContent = u ? u.email + ' · saved' : 'Sign in to save your progress'; $('acPill').classList.toggle('on', !!u); $('acOut').classList.toggle('hide', !!u); $('acInBox').classList.toggle('hide', !u); if (u) $('acWho').textContent = 'Signed in as ' + u.email + (SAVE.cloudAt ? ' · saved ' + new Date(SAVE.cloudAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''); }
-const PROG = ['coins', 'balls', 'wins', 'games', 'ach'];
-function mergeSave(a, b) { return { coins: Math.max(+a.coins || 0, +b.coins || 0), wins: Math.max(+a.wins || 0, +b.wins || 0), games: Math.max(+a.games || 0, +b.games || 0), balls: [...new Set(['classic', ...(a.balls || []), ...(b.balls || [])])].filter(k => BALLS[k]), ach: Object.assign({}, b.ach || {}, a.ach || {}) }; }
+const PROG = ['coins', 'balls', 'wins', 'games', 'ach', 'playT'];
+function mergeSave(a, b) { return { playT: Math.max(+a.playT || 0, +b.playT || 0), coins: Math.max(+a.coins || 0, +b.coins || 0), wins: Math.max(+a.wins || 0, +b.wins || 0), games: Math.max(+a.games || 0, +b.games || 0), balls: [...new Set(['classic', ...(a.balls || []), ...(b.balls || [])])].filter(k => BALLS[k]), ach: Object.assign({}, b.ach || {}, a.ach || {}) }; }
 const progKey = o => JSON.stringify(PROG.map(k => o[k]));
 async function cloudSync(startup) {
   if (!CLOUD.user || CLOUD.busy) return; CLOUD.busy = true;
