@@ -39,6 +39,7 @@
 ## Updates
 | Version | What's new |
 |---|---|
+| **v4** | **🎄 Christmas event (Dec 14 – Jan 2):** snow falls on every court, Christmas trees with twinkling lights, snowmen and presents around the playground, and everyone gets a free **Ornament ball** that stays yours after Christmas |
 | **v3** | **Longer matches:** first to **35** points (was 15), so a match lasts about 5 minutes instead of 2. **More cosmetics:** 7 new balls (Hoops, Bubblegum, Watermelon, Rainbow, Midnight, Lava, Ice) and 6 new colours. **⏱ Playtime rewards** unlock free the longer you play: Comet (30 min), Galaxy (2 h), Diamond (5 h), Sun (12 h); your time played shows in the Locker and saves to your account. Coins per match reduced so balls take longer to earn |
 | **v2** | **☕ Support button:** a new link in the menu opens the Donate tab on the Ninebolt website. Donating is optional and never unlocks anything: the game stays 100% free |
 | **v1** | First release: first-person four square with bots or friends online, 3 playgrounds, tutorial, balls, daily rewards, achievements, accounts, app |

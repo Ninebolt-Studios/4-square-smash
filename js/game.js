@@ -27,6 +27,8 @@ const BALLS = {
   // playtime rewards: free once you've played this long (seconds)
   comet: { n: 'Comet', c: 0xf4f9ff, glow: true, play: 1800 }, galaxy: { n: 'Galaxy', c: 0x3a1a7a, stripes: [0x6c5ce7, 0x14102a], play: 7200 },
   diamond: { n: 'Diamond', c: 0x9ff0ff, glow: true, metal: true, play: 18000 }, sun: { n: 'Sun', c: 0xffd23f, glow: true, play: 43200 },
+  // 🎄 free during the Christmas event, yours to keep
+  xmas: { n: 'Ornament 🎄', c: 0xd8262e, stripes: [0xffc93c, 0x1e8a3a, 0xffc93c], xmas: true },
 };
 const DIFFS = { easy: { n: 'Easy', d: 'Chill bots', err: 0.3, speed: 3.4, react: 0.32, smash: 0.05 }, normal: { n: 'Normal', d: 'Fair fight', err: 0.17, speed: 4.1, react: 0.2, smash: 0.18 }, hard: { n: 'Hard', d: 'Playground legends', err: 0.08, speed: 4.7, react: 0.1, smash: 0.35 } };
 const PARKS = {
@@ -88,6 +90,51 @@ function mergeStatic(root) {
 
 /* ---------- the playground ---------- */
 const world = new THREE.Group(); scene.add(world);
+/* ---------- 🎄 Christmas event (Dec 14 – Jan 2, Central time): falling snow, decorated trees with presents, and a free holiday item that stays yours ---------- */
+const XMAS = (() => { try { const q = new URLSearchParams(location.search).get('xmas'); if (q) return q === '1'; } catch (e) {} const d = new Date(Date.now() - 6 * 3600e3), m = d.getUTCMonth(), day = d.getUTCDate(); return (m === 11 && day >= 14) || (m === 0 && day <= 2); })();
+const XM = (() => {
+  const lit = [0xff3a4a, 0x3aff6a, 0xffd23f, 0x3ac8ff].map(c => new THREE.MeshBasicMaterial({ color: c })), base = lit.map(m => m.color.clone());
+  const green = new THREE.MeshStandardMaterial({ color: 0x1e6a34, roughness: 0.85 }), trunk = new THREE.MeshStandardMaterial({ color: 0x5a3a20, roughness: 0.9 }), star = new THREE.MeshBasicMaterial({ color: 0xffe36a });
+  const gift = [0xd02a2a, 0x2a8a3a, 0x3a6ad0, 0xf4f1e8, 0xb06aff].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })), ribbon = new THREE.MeshStandardMaterial({ color: 0xffc93c, roughness: 0.4, metalness: 0.4 });
+  const snowM = new THREE.MeshStandardMaterial({ color: 0xf6f9ff, roughness: 0.8 }), coal = new THREE.MeshStandardMaterial({ color: 0x15161c }), carrot = new THREE.MeshStandardMaterial({ color: 0xff7a1a });
+  const G = { cone: new THREE.ConeGeometry(1, 1, 9), cyl: new THREE.CylinderGeometry(1, 1, 1, 8), orb: new THREE.SphereGeometry(1, 8, 6), ball: new THREE.SphereGeometry(1, 14, 10), box: new THREE.BoxGeometry(1, 1, 1), star: new THREE.OctahedronGeometry(1, 0) };
+  const add = (g, geo, m, x, y, z, sx, sy, sz) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy === undefined ? sx : sy, sz === undefined ? sx : sz); g.add(o); return o; };
+  // a decorated tree with lights, a star and presents; s = scale (1 is about 6 units tall)
+  function tree(s = 1, gifts = true) {
+    const g = new THREE.Group(); add(g, G.cyl, trunk, 0, 0.4 * s, 0, 0.25 * s, 0.8 * s, 0.25 * s);
+    for (let k = 0; k < 3; k++) { const r = (1.5 - k * 0.38) * s, h = 1.7 * s, y = (0.8 + k * 0.95) * s; add(g, G.cone, green, 0, y + h / 2, 0, r, h, r).castShadow = true;
+      const n = 8 - k * 2; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + k; add(g, G.orb, lit[(i + k) % 4], Math.cos(a) * r * 0.72, y + h * 0.28, Math.sin(a) * r * 0.72, 0.1 * s); } }
+    add(g, G.star, star, 0, 4.4 * s, 0, 0.26 * s, 0.34 * s, 0.12 * s).userData.spin = 1;
+    if (gifts) for (let i = 0; i < 3; i++) { const w = (0.42 + (i % 2) * 0.2) * s, a = i * 2.1 + 0.5, b = new THREE.Group(); add(b, G.box, gift[(i * 2 + (s * 10 | 0)) % gift.length], 0, 0, 0, w);
+      add(b, G.box, ribbon, 0, 0, 0, w * 1.03, w * 1.03, w * 0.18); add(b, G.box, ribbon, 0, 0, 0, w * 0.18, w * 1.03, w * 1.03); b.position.set(Math.cos(a) * 1.55 * s, w / 2, Math.sin(a) * 1.55 * s); b.rotation.y = a; g.add(b); }
+    return g;
+  }
+  function snowman(s = 1) {
+    const g = new THREE.Group(); add(g, G.ball, snowM, 0, 0.6 * s, 0, 0.6 * s).castShadow = true; add(g, G.ball, snowM, 0, 1.45 * s, 0, 0.42 * s); add(g, G.ball, snowM, 0, 2.1 * s, 0, 0.3 * s);
+    for (const x of [-0.1, 0.1]) add(g, G.orb, coal, x * s, 2.18 * s, 0.26 * s, 0.04 * s); const n = add(g, G.cone, carrot, 0, 2.1 * s, 0.38 * s, 0.05 * s, 0.24 * s, 0.05 * s); n.rotation.x = Math.PI / 2;
+    add(g, G.cyl, coal, 0, 2.42 * s, 0, 0.2 * s, 0.26 * s, 0.2 * s); add(g, G.cyl, coal, 0, 2.3 * s, 0, 0.32 * s, 0.03 * s, 0.32 * s); add(g, G.cyl, lit[0], 0, 1.78 * s, 0, 0.3 * s, 0.07 * s, 0.3 * s);
+    return g;
+  }
+  // a present on its own (s = size)
+  function present(s = 1, i = 0) { const b = new THREE.Group(); add(b, G.box, gift[i % gift.length], 0, s / 2, 0, s); add(b, G.box, ribbon, 0, s / 2, 0, s * 1.03, s * 1.03, s * 0.18); add(b, G.box, ribbon, 0, s / 2, 0, s * 0.18, s * 1.03, s * 1.03); return b; }
+  // falling snow that wraps around the camera (in world space, so it doesn't move with you)
+  let snow = null;
+  function addSnow(range = 45, n = 1400, size = 0.3) {
+    if (snow || typeof GLOW === 'undefined') return; const p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = (Math.random() * 2 - 1) * range; p[i * 3 + 1] = Math.random() * range; p[i * 3 + 2] = (Math.random() * 2 - 1) * range; }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    snow = new THREE.Points(geo, new THREE.PointsMaterial({ size, map: GLOW, transparent: true, depthWrite: false, color: 0xffffff, opacity: 0.9 })); snow.frustumCulled = false; snow.userData.r = range; scene.add(snow);
+  }
+  let t = 0;
+  function tick(dt, cam) {
+    t += dt; lit.forEach((m, i) => m.color.copy(base[i]).multiplyScalar(0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.6 + i * 1.7))));
+    if (!snow || !cam) return; const a = snow.geometry.attributes.position.array, r = snow.userData.r, cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, r2 = r * 2;
+    for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (1.6 + (i % 7) * 0.25); a[i] += Math.sin(t * 0.8 + i) * dt * 0.5;
+      if (a[i + 1] < cy - r * 0.5) a[i + 1] += r; else if (a[i + 1] > cy + r * 0.5) a[i + 1] -= r;
+      if (a[i] < cx - r) a[i] += r2; else if (a[i] > cx + r) a[i] -= r2; if (a[i + 2] < cz - r) a[i + 2] += r2; else if (a[i + 2] > cz + r) a[i + 2] -= r2; }
+    snow.geometry.attributes.position.needsUpdate = true;
+  }
+  return { tree, snowman, present, addSnow, tick, lit };
+})();
 let PARK = null;
 function clearWorld() { for (const o of [...world.children]) { world.remove(o); o.traverse(c => { if (c.geometry) c.geometry.dispose(); }); } }
 function buildPark(id) {
@@ -113,6 +160,9 @@ function buildPark(id) {
   });
   const ct = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 8.2), new THREE.MeshStandardMaterial({ map: court, roughness: 0.9, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); ct.rotation.x = -Math.PI / 2; ct.position.y = 0.01; ct.receiveShadow = true; world.add(ct);
   scenery(T, id);
+  if (XMAS) { // 🎄 trees, snowmen and presents around the court
+    for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, d = 11.5 + (k % 2) * 2.5, o = k % 4 === 3 ? XM.snowman(1.1) : XM.tree(k % 2 ? 1.25 : 0.95); o.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); o.rotation.y = k * 1.3; world.add(o); }
+    for (let k = 0; k < 10; k++) { const a = k * 0.63 + 0.2, d = 7 + (k % 3) * 1.3, pr = XM.present(0.35 + (k % 3) * 0.12, k); pr.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); pr.rotation.y = k; world.add(pr); } }
 }
 function scenery(T, id) {
   const g = new THREE.Group(), rnd = (() => { let s = 5; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -444,6 +494,7 @@ function menuScene() { if (PARK !== SAVE.park || !world.children.length) buildPa
 function loop() {
   requestAnimationFrame(loop);
   const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; const time = now / 1000;
+  if (XMAS) XM.tick(dt, camera);
   pollPad();
   if ((state === 'play' || state === 'paused') && GM) {
     readLocalInput(dt);
@@ -676,8 +727,8 @@ function renderMenu() {
   big($('parkList'), Object.entries(PARKS).map(([k, m]) => [k, m.n, m.d]), SAVE.park, k => { SAVE.park = k; save(); renderMenu(); menuScene(); });
   const cl = $('colList'); cl.textContent = ''; COLORS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (SAVE.color === i ? ' on' : ''); b.style.background = hex(c); b.setAttribute('aria-label', 'Colour ' + (i + 1)); b.onclick = () => { SAVE.color = i; save(); renderMenu(); }; cl.appendChild(b); });
   const bl = $('ballList'); bl.textContent = ''; for (const [k, bdef] of Object.entries(BALLS)) { const own = SAVE.balls.includes(k), b = document.createElement('button'); b.type = 'button'; b.className = 'hat ball' + (SAVE.ball === k ? ' on' : ''); b.innerHTML = '<i></i><span></span><small></small>';
-    b.children[0].style.background = bdef.stripes ? 'conic-gradient(' + [bdef.c, ...bdef.stripes, bdef.c, ...bdef.stripes].map(hex).join(',') + ')' : hex(bdef.c); if (bdef.glow) b.children[0].style.boxShadow = '0 0 14px ' + hex(bdef.c); b.children[1].textContent = bdef.n; b.children[2].textContent = own ? (SAVE.ball === k ? 'Using' : 'Owned') : bdef.play ? '⏱ ' + fmtT(bdef.play - (SAVE.playT || 0)) + ' left' : '◎ ' + bdef.p.toLocaleString(); if (bdef.play) b.classList.add('playitem');
-    b.onclick = () => { if (!own && bdef.play) { b.children[2].textContent = '⏱ Play ' + fmtT(bdef.play) + ' to unlock'; return; } if (!own) { if (SAVE.coins < bdef.p) { b.children[2].textContent = 'Need ◎ ' + (bdef.p - SAVE.coins).toLocaleString(); return; } SAVE.coins -= bdef.p; SAVE.balls.push(k); tone(880, 0.15, 'triangle', 0.1); setTimeout(() => META.check(), 50); } SAVE.ball = k; setBallSkin(k); save(); renderMenu(); }; bl.appendChild(b); }
+    b.children[0].style.background = bdef.stripes ? 'conic-gradient(' + [bdef.c, ...bdef.stripes, bdef.c, ...bdef.stripes].map(hex).join(',') + ')' : hex(bdef.c); if (bdef.glow) b.children[0].style.boxShadow = '0 0 14px ' + hex(bdef.c); b.children[1].textContent = bdef.n; b.children[2].textContent = own ? (SAVE.ball === k ? 'Using' : 'Owned') : bdef.play ? '⏱ ' + fmtT(bdef.play - (SAVE.playT || 0)) + ' left' : bdef.xmas ? '🎄 Christmas only' : '◎ ' + bdef.p.toLocaleString(); if (bdef.play) b.classList.add('playitem');
+    b.onclick = () => { if (!own && bdef.xmas) { b.children[2].textContent = '🎄 Free Dec 14 – Jan 2'; return; } if (!own && bdef.play) { b.children[2].textContent = '⏱ Play ' + fmtT(bdef.play) + ' to unlock'; return; } if (!own) { if (SAVE.coins < bdef.p) { b.children[2].textContent = 'Need ◎ ' + (bdef.p - SAVE.coins).toLocaleString(); return; } SAVE.coins -= bdef.p; SAVE.balls.push(k); tone(880, 0.15, 'triangle', 0.1); setTimeout(() => META.check(), 50); } SAVE.ball = k; setBallSkin(k); save(); renderMenu(); }; bl.appendChild(b); }
   $('playTime').textContent = '⏱ Time played: ' + fmtT(SAVE.playT || 0) + ' · dashed balls unlock free the longer you play';
   if (document.activeElement !== $('nameIn')) $('nameIn').value = SAVE.name || '';
 }
@@ -699,7 +750,7 @@ $('acPill').onclick = () => { const c = $('acctCard'); c.scrollIntoView({ behavi
 
 /* ---------- playtime rewards: time spent in matches, saved to your account ---------- */
 function fmtT(sec) { sec = Math.max(0, sec | 0); const h = sec / 3600 | 0, m = (sec % 3600) / 60 | 0; return h ? h + 'h' + (m ? ' ' + m + 'm' : '') : Math.max(1, m) + 'm'; }
-function checkPlaytime() { let got = null; for (const [k, d] of Object.entries(BALLS)) if (d.play && (SAVE.playT || 0) >= d.play && !SAVE.balls.includes(k)) { SAVE.balls.push(k); got = d; } if (got) { save(); try { toast('⏱ Playtime reward unlocked: ' + got.n + ' ball!'); } catch (e) {} } }
+function checkPlaytime() { if (XMAS && !SAVE.balls.includes('xmas')) { SAVE.balls.push('xmas'); save(); setTimeout(() => { try { toast('🎄 Merry Christmas! Free Ornament ball'); } catch (e) {} }, 600); } let got = null; for (const [k, d] of Object.entries(BALLS)) if (d.play && (SAVE.playT || 0) >= d.play && !SAVE.balls.includes(k)) { SAVE.balls.push(k); got = d; } if (got) { save(); try { toast('⏱ Playtime reward unlocked: ' + got.n + ' ball!'); } catch (e) {} } }
 setInterval(() => { if (state === 'play' && GM && !document.hidden) { SAVE.playT = (SAVE.playT || 0) + 5; checkPlaytime(); if (((SAVE.playT / 5) | 0) % 6 === 0) save(); } }, 5000);
 
 /* ---------- settings ---------- */
@@ -872,6 +923,6 @@ window.__nbBusy = () => state === 'play' || state === 'paused' || NET.role !== '
 try { if (sessionStorage.getItem('fs-upd')) { sessionStorage.removeItem('fs-upd'); setTimeout(() => { try { netMsg('✨ Updated to the newest version!'); } catch (e) {} }, 2600); } } catch (e) {}
 if (isTouch) $('howCtl').textContent = 'Look: drag on the right · Move: joystick on the left · HIT and 💥 SMASH buttons · Turn on Auto swing in Settings if hitting feels tricky';
 renderMenu(); fitTouch();
-setTimeout(() => { menuScene(); loop(); requestAnimationFrame(() => requestAnimationFrame(() => { try { window.__splashReady && window.__splashReady(); } catch (e) {} })); }, 80);
+setTimeout(() => { if (XMAS) XM.addSnow(30, isTouch ? 900 : 1600, 0.35); try { checkPlaytime(); } catch (e) {} menuScene(); loop(); requestAnimationFrame(() => requestAnimationFrame(() => { try { window.__splashReady && window.__splashReady(); } catch (e) {} })); }, 80);
 window.__fs = { turn, canHit, get GM() { return GM; }, get state() { return state; }, get NET() { return NET; }, SAVE, look, startMatch, rosterOffline, startTutorial, hostStep: dt => hostStep(dt), attemptHit, aimFor, predictLanding, sqAt, TUT, doHit, hostRoom, joinRoom };
 })();
