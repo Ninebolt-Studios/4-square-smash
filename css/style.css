@@ -125,3 +125,25 @@ body.touch #cross { width: 10px; height: 10px; }
 .ball i { display: block; width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50%; box-shadow: inset -6px -6px 0 rgba(0,0,0,.18); }
 
 .hat.playitem { border-style: dashed; } .hat.playitem small { color: var(--sea); }
+
+/* 👥 friends + 💬 quick chat */
+#frList .fr { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.09); }
+#frList .fr:first-child { margin-top: 8px; }
+#frList .fr b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#frList .dot { width: 10px; height: 10px; border-radius: 50%; background: #666b78; flex: none; }
+#frList .dot.on { background: #3aff6a; box-shadow: 0 0 8px #3aff6a; }
+#frList button { width: auto; flex: none; padding: 7px 12px; font-size: 13px; margin: 0; }
+#frMine .fcode { letter-spacing: .12em; font-size: 15px; user-select: all; }
+#qcBtn { position: fixed; left: 14px; top: 132px; z-index: 30; width: 46px; height: 46px; border-radius: 14px; border: 0; background: rgba(10,14,24,.62); color: #fff; font-size: 22px; cursor: pointer; backdrop-filter: blur(6px); }
+#qcBar { position: fixed; left: 68px; top: 132px; z-index: 31; display: flex; flex-wrap: wrap; gap: 6px; max-width: min(460px, calc(100vw - 84px)); }
+#qcBar button, #qcLob button { border: 0; border-radius: 999px; padding: 8px 12px; font: 800 14px system-ui, sans-serif; background: rgba(10,14,24,.78); color: #fff; cursor: pointer; }
+#qcLob { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0 4px; }
+#qcLob button { background: rgba(255,255,255,.1); padding: 7px 11px; font-size: 13px; }
+#qcBar button:active, #qcLob button:active { transform: scale(.95); }
+#qcFeed { position: fixed; left: 14px; top: 190px; z-index: 29; pointer-events: none; display: flex; flex-direction: column; gap: 4px; max-width: min(360px, 70vw); }
+#qcFeed div, #qcLobFeed div { background: rgba(10,14,24,.66); color: #fff; padding: 6px 11px; border-radius: 12px; font: 700 14px system-ui, sans-serif; transition: opacity .5s; animation: qcIn .2s ease-out; }
+#qcFeed div.out { opacity: 0; }
+#qcLobFeed { display: flex; flex-direction: column; gap: 4px; align-items: center; margin: 4px 0; }
+#qcLobFeed div { background: rgba(255,255,255,.08); font-size: 13px; }
+#qcFeed b, #qcLobFeed b { color: #ffd23f; }
+@keyframes qcIn { from { transform: translateX(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
