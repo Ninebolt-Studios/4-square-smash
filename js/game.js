@@ -35,6 +35,7 @@ const PARKS = {
   school: { n: 'Schoolyard', d: 'Sunny recess', skyTop: 0x4a9ae8, skyHor: 0xd8efff, fog: 0xcfe6f5, ground: '#5a5d66', sun: 1.5, hemi: 0.75, sunCol: 0xfff3dd },
   sunset: { n: 'Sunset Park', d: 'Golden hour', skyTop: 0x3a2a6a, skyHor: 0xffa060, fog: 0xe0a080, ground: '#5d5452', sun: 1.2, hemi: 0.55, sunCol: 0xffc08a },
   roof: { n: 'Rooftop Court', d: 'City lights at night', skyTop: 0x060a1c, skyHor: 0x2a2a5a, fog: 0x14163a, ground: '#3a3c48', sun: 0.45, hemi: 0.5, sunCol: 0xb9c8ff, night: true },
+  beach: { n: 'Beach Boardwalk', d: 'Ocean breeze and palm trees', skyTop: 0x2a8ae8, skyHor: 0xbfe8ff, fog: 0xc8ecff, ground: '#b9a684', sun: 1.6, hemi: 0.8, sunCol: 0xfff0d0 },
 };
 const SQN = ['JOKER', 'JACK', 'QUEEN', 'KING'], SQICO = ['🃏', '🛡️', '👸', '👑'], SQCOL = [0xff5a5f, 0x2ad4c8, 0xb67bff, 0xffc93c];
 const HALF = 4, SQC = [[2, 2], [-2, 2], [-2, -2], [2, -2]];
@@ -179,6 +180,19 @@ function scenery(T, id) {
     const tm = new THREE.MeshStandardMaterial({ map: win, emissiveMap: win, emissive: col(0xffffff), emissiveIntensity: 0.9, roughness: 0.6 });
     for (let k = 0; k < 26; k++) { const a = k / 26 * Math.PI * 2 + rnd() * 0.2, d = 45 + rnd() * 50, w = 8 + rnd() * 12, h = 20 + rnd() * 60, t = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), tm); t.position.set(Math.cos(a) * d, h / 2 - 25, Math.sin(a) * d); g.add(t); }
     for (const [x, z] of [[-9, -9], [9, -9], [-9, 9], [9, 9]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 6, 6), metal); p.position.set(x, 3, z); g.add(p); const l = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: 0xfff0c0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 })); l.scale.set(4, 4, 1); l.position.set(x, 6.1, z); g.add(l); const pt = new THREE.PointLight(0xfff0c0, 0.6, 22); pt.position.set(x, 5.8, z); g.add(pt); }
+  } else if (id === 'beach') { // 🏖️ Beach Boardwalk: ocean, sand, palms, lifeguard tower, umbrellas
+    const sand = new THREE.Mesh(new THREE.PlaneGeometry(400, 46), M(0xe8d29a, { roughness: 1 })); sand.rotation.x = -Math.PI / 2; sand.position.set(0, 0.005, -41); g.add(sand);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 500), new THREE.MeshStandardMaterial({ color: col(0x1aa6c8), roughness: 0.2, metalness: 0.2 })); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.05, -314); g.add(sea);
+    const foam = new THREE.Mesh(new THREE.PlaneGeometry(400, 3), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })); foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.02, -64); g.add(foam); // the boardwalk runs along a sandbar, so there's sea on both sides
+    for (const o of [sand, sea, foam]) { const c = o.clone(); c.position.z *= -1; g.add(c); }
+    const plank = M(0xa07a4a); for (let i = 0; i < 40; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.15, 6), plank); p.position.set(-44 + i * 2.25, 0.08, -21.5); g.add(p); }
+    const trunk = M(0x8a6a44), palmLeaf = M(0x3aa04a, { flatShading: true, side: THREE.DoubleSide }), lg = new THREE.ConeGeometry(0.5, 3, 4, 1, true); lg.translate(0, 1.5, 0); lg.rotateX(Math.PI / 2);
+    for (let k = 0; k < 16; k++) { const a = rnd() * Math.PI * 2, d = 24 + rnd() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d - 6; const h = 5 + rnd() * 3, t = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, h, 6), trunk); t.position.set(x, h / 2, z); t.rotation.z = (rnd() - 0.5) * 0.3; t.castShadow = true; g.add(t);
+      for (let j = 0; j < 6; j++) { const l = new THREE.Mesh(lg, palmLeaf); l.position.set(x, h, z); l.rotation.set(0.5, j / 6 * Math.PI * 2, 0, 'YXZ'); g.add(l); } }
+    { const tw = new THREE.Group(), wM = M(0xf4f1e8), rM = M(0xd8343c); for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4, 6), wM); l.position.set(sx * 1.1, 2, sz * 1.1); tw.add(l); }
+      const hut = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.8, 2.8), rM); hut.position.y = 4.9; tw.add(hut); const rf = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.2, 4), wM); rf.position.y = 6.4; rf.rotation.y = Math.PI / 4; tw.add(rf); tw.position.set(16, 0, -32); g.add(tw); }
+    const umb = [0xff5a5f, 0xffc93c, 0x2ad4c8, 0xb67bff]; for (let k = 0; k < 8; k++) { const u = new THREE.Group(), x = -36 + k * 10 + rnd() * 3, z = -34 - rnd() * 14, p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), M(0xf4f1e8)); p.position.y = 1.3; u.add(p);
+      const c = new THREE.Mesh(new THREE.ConeGeometry(1.6, 0.6, 12), M(umb[k % 4], { side: THREE.DoubleSide })); c.position.y = 2.7; u.add(c); const tw2 = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 1.8), M(umb[(k + 1) % 4])); tw2.position.set(0.9, 0.02, 0.4); u.add(tw2); u.position.set(x, 0, z); g.add(u); }
   } else {
     const winT = canvasTex(128, 64, (c, w, h) => { c.fillStyle = id === 'sunset' ? '#c97a5a' : '#c46a4c'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(0,0,0,.12)'; for (let y = 0; y < h; y += 4) c.fillRect(0, y, w, 1); for (let x = 8; x < w; x += 32) { c.fillStyle = '#e8eef4'; c.fillRect(x, 14, 20, 30); c.fillStyle = '#7fb6d8'; c.fillRect(x + 2, 16, 16, 26); } }, 1); winT.wrapS = THREE.RepeatWrapping; winT.repeat.set(5, 1);
     const sch = new THREE.Mesh(new THREE.BoxGeometry(30, 9, 8), [brick, brick, M(0x6a6f78), brick, new THREE.MeshStandardMaterial({ map: winT, roughness: 0.8 }), brick]); sch.position.set(0, 4.5, -24); sch.castShadow = true; g.add(sch);

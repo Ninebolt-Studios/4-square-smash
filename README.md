@@ -39,6 +39,7 @@
 ## Updates
 | Version | What's new |
 |---|---|
+| **v7** | **New court: 🏖️ Beach Boardwalk.** Play on a sandbar boardwalk with the ocean on both sides, palm trees, a lifeguard tower and beach umbrellas |
 | **v6** | Friends hosting a **Boltrush** online race now show a **Join in Boltrush** button |
 | **v5** | **👥 Friends:** add friends by their 6-letter friend code (the same code in every Ninebolt game, including Ashfall), see who's online and what they're playing, and tap **Join** to hop into their room, even if they're in a different Ninebolt game. **💬 Quick chat** in online rooms: tap 💬 during a match (or the buttons in the room lobby) to send preset messages like “GG 🤝”, “Nice! 🔥” or “Rematch? 🔁” to everyone in the room (preset messages only, no typing). |
 | **v4** | **🎄 Christmas event (Dec 14 – Jan 2):** snow falls on every court, Christmas trees with twinkling lights, snowmen and presents around the playground, and everyone gets a free **Ornament ball** that stays yours after Christmas |
