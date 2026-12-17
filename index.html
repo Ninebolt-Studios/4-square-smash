@@ -12,8 +12,8 @@
 <link rel="icon" href="fs-192.png">
 <link rel="apple-touch-icon" href="fs-touch.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>/* auto-update: when a new version is published, reload into it (never in the middle of a match / room) */(function(){var B='20261216211847',want='';function go(){if(!want||(window.__nbBusy&&window.__nbBusy()))return;if(sessionStorage.getItem('fs-rl')===want)return;sessionStorage.setItem('fs-rl',want);sessionStorage.setItem('fs-upd','1');location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__nbUpd=go;})();</script>
-<link rel="stylesheet" href="css/style.css?v=20261216211847">
+<script>/* auto-update: when a new version is published, reload into it (never in the middle of a match / room) */(function(){var B='20261217022644',want='';function go(){if(!want||(window.__nbBusy&&window.__nbBusy()))return;if(sessionStorage.getItem('fs-rl')===want)return;sessionStorage.setItem('fs-rl',want);sessionStorage.setItem('fs-upd','1');location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__nbUpd=go;})();</script>
+<link rel="stylesheet" href="css/style.css?v=20261217022644">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -108,7 +108,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
   <button class="go" id="setClose" type="button" style="margin-top:14px">Done</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/game.js?v=20261216211847"></script>
+<script src="js/game.js?v=20261217022644"></script>
 <script>/* offline + installable app */ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); } catch (e) {}</script>
 </body>
 </html>

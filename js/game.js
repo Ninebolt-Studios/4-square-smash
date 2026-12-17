@@ -778,7 +778,7 @@ function renderFriends() {
   for (const { uid, d, on } of rows) {
     const row = document.createElement('div'); row.className = 'fr'; const dot = document.createElement('i'); dot.className = 'dot' + (on ? ' on' : ''); row.appendChild(dot);
     const nm = document.createElement('b'); nm.textContent = (d.name || 'Friend') + (on ? ' · ' + (d.playing ? 'in ' + d.playing : 'online') : ' · offline'); row.appendChild(nm);
-    const rm = on && typeof d.room === 'string' ? d.room.match(/^(ki|fs|si):([A-Z]{4})$/) : null;
+    const rm = on && typeof d.room === 'string' ? d.room.match(/^(ki|fs|si|br):([A-Z]{4})$/) : null;
     if (rm) { const j = document.createElement('button'); j.type = 'button'; j.className = 'go sea'; j.textContent = rm[1] === SOC.pre ? 'Join' : 'Join in ' + NB_GAMES[rm[1]][0];
       j.onclick = () => { if (rm[1] === SOC.pre) { if (NET.role !== 'off') { frMsg('Leave your room first.'); return; } if ($('codeJoin')) $('codeJoin').value = rm[2]; joinRoom(rm[2]); } else location.href = NB_GAMES[rm[1]][1] + '?join=' + rm[2]; }; row.appendChild(j); }
     const x = document.createElement('button'); x.type = 'button'; x.className = 'go alt'; x.textContent = '✕'; x.title = 'Remove friend'; x.onclick = () => { FR.list = FR.list.filter(u => u !== uid); frSave(); renderFriends(); }; row.appendChild(x);

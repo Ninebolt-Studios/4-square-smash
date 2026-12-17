@@ -39,6 +39,7 @@
 ## Updates
 | Version | What's new |
 |---|---|
+| **v6** | Friends hosting a **Boltrush** online race now show a **Join in Boltrush** button |
 | **v5** | **👥 Friends:** add friends by their 6-letter friend code (the same code in every Ninebolt game, including Ashfall), see who's online and what they're playing, and tap **Join** to hop into their room, even if they're in a different Ninebolt game. **💬 Quick chat** in online rooms: tap 💬 during a match (or the buttons in the room lobby) to send preset messages like “GG 🤝”, “Nice! 🔥” or “Rematch? 🔁” to everyone in the room (preset messages only, no typing). |
 | **v4** | **🎄 Christmas event (Dec 14 – Jan 2):** snow falls on every court, Christmas trees with twinkling lights, snowmen and presents around the playground, and everyone gets a free **Ornament ball** that stays yours after Christmas |
 | **v3** | **Longer matches:** first to **35** points (was 15), so a match lasts about 5 minutes instead of 2. **More cosmetics:** 7 new balls (Hoops, Bubblegum, Watermelon, Rainbow, Midnight, Lava, Ice) and 6 new colours. **⏱ Playtime rewards** unlock free the longer you play: Comet (30 min), Galaxy (2 h), Diamond (5 h), Sun (12 h); your time played shows in the Locker and saves to your account. Coins per match reduced so balls take longer to earn |
